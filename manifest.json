@@ -1,0 +1,14 @@
+{
+  "manifest_version": 3,
+  "name": "Otodom Layout Enhancer",
+  "description": "Chrome extension to modify the layout of the Otodom saved listings page.",
+  "version": "1.0.0",
+  "content_scripts": [
+    {
+      "matches": ["https://www.otodom.pl/pl/zapisane/ogloszenia"],
+      "js": ["content.js"],
+      "css": ["styles.css"],
+      "run_at": "document_idle"
+    }
+  ]
+}
