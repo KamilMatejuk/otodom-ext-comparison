@@ -1,13 +1,24 @@
 {
   "manifest_version": 3,
-  "name": "Otodom Layout Enhancer",
-  "description": "Chrome extension to modify the layout of the Otodom saved listings page.",
+  "name": "Otodom Porównanie Zapisanych",
+  "description": "Przedstaw zapisane ogłoszenia w widoku tabeli oraz posortuj po cenie, cenie za metr lub powierzchni.",
   "version": "1.0.0",
+  "permissions": [
+    "activeTab",
+    "scripting"
+  ],
+  "host_permissions": [
+    "https://www.otodom.pl/pl/zapisane/ogloszenia"
+  ],
   "content_scripts": [
     {
-      "matches": ["https://www.otodom.pl/pl/zapisane/ogloszenia"],
-      "js": ["content.js"],
-      "css": ["styles.css"],
+      "matches": [
+        "https://www.otodom.pl/pl/zapisane/ogloszenia"
+      ],
+      "js": [
+        "content.js"
+      ],
+      "css": [],
       "run_at": "document_idle"
     }
   ]
