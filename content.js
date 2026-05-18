@@ -11,9 +11,9 @@ const SORTING = [
   { key: 'area', label: 'powierzchni' },
 ]
 const WIDTH = [
-  { width: '10vw', label: 'wąski' },
-  { width: '15vw', label: 'normalny' },
-  { width: '20vw', label: 'szeroki' },
+  { width: '200px', label: 'wąski' },
+  { width: '300px', label: 'normalny' },
+  { width: '400px', label: 'szeroki' },
 ]
 
 onDomReady(() => {
