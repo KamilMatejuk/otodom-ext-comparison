@@ -1,9 +1,3 @@
-// utility to wait for DOM ready
-function onDomReady(fn) {
-  if (document.readyState === "complete" || document.readyState === "interactive") fn();
-  else document.addEventListener("DOMContentLoaded", fn);
-}
-
 const SORTING = [
   { key: 'date', label: 'dacie dodania' },
   { key: 'price', label: 'cenie' },
@@ -16,7 +10,7 @@ const WIDTH = [
   { width: '400px', label: 'szeroki' },
 ]
 
-onDomReady(() => {
+function updateLayout() {
   // make full width
   const fullWidthContainer = document.querySelector('div[data-sentry-element="TabsWrapper"]');
   fullWidthContainer.style.width = '100%';
@@ -137,4 +131,47 @@ onDomReady(() => {
     widthButton.addEventListener('click', cycleWidth);
     actions.appendChild(widthButton);
   }
+}
+
+let isUpdating = false;
+
+function safeUpdateLayout() {
+  if (isUpdating) return;
+  isUpdating = true;
+  try {
+    console.log("Update")
+    updateLayout();
+  } finally {
+    // release after DOM has settled
+    requestAnimationFrame(() => {
+      isUpdating = false;
+    });
+  }
+}
+
+// utility to wait for DOM ready
+function onDomReady(fn) {
+  if (document.readyState === "complete" || document.readyState === "interactive") fn();
+  else document.addEventListener("DOMContentLoaded", fn);
+}
+
+// utility to check DOM reloads
+function startObserver() {
+  const target = document.body;
+  const observer = new MutationObserver((mutations) => {
+    for (const m of mutations) {
+      if (m.addedNodes.length || m.removedNodes.length) {
+        safeUpdateLayout();
+        break;
+      }
+    }
+  });
+  observer.observe(target, { childList: true, subtree: true });
+  return observer;
+}
+
+// run
+onDomReady(() => {
+  safeUpdateLayout();
+  startObserver();
 });
