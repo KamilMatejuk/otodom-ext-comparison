@@ -2,7 +2,7 @@
   "manifest_version": 3,
   "name": "Otodom Porównanie Zapisanych",
   "description": "Przedstaw zapisane ogłoszenia w widoku tabeli oraz posortuj po cenie, cenie za metr lub powierzchni.",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "permissions": [
     "activeTab",
     "scripting"

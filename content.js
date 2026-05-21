@@ -58,10 +58,17 @@ function updateLayout() {
       price.style.flexDirection = 'column';
     }
     // add new note
-    const newNote = container.querySelector('button[data-cy="saved-ads-notepad-add-button"]');
+    const newNote = container.querySelector('button[data-sentry-component="NoteEditorButton"]');
     if (newNote) {
       newNote.removeChild(newNote.children[1])
       newNote.style.padding = '8px';
+    }
+    // see similar
+    const similar = container.querySelector('button[data-sentry-component="SeeSimilarAdsButton"]');
+    if (similar) {
+      similar.removeChild(similar.children[1])
+      similar.style.padding = '8px';
+      similar.style.flexGrow = '0';
     }
     // address
     const address = container.querySelector('div[data-sentry-element="ContentContainer"] > div > p');
